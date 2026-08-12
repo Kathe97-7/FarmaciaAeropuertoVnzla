@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link id="theme-fonts" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-tertiary-foreground: var(--tertiary-foreground);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-accent-foreground: var(--accent-foreground);
+        --color-destructive: var(--destructive);
+        --color-destructive-foreground: var(--destructive-foreground);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-popover: var(--popover);
+        --color-popover-foreground: var(--popover-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+        --font-family-mono: var(--font-mono);
+        /* Tailwind v4's font namespace is --font-*, NOT --font-family-*.
+         *
+         * Without this line the font-heading utility does not exist at all,
+         * so every h1–h6 the design prompt mandates (font-heading) silently
+         * inherited the body's font-sans. A user could set --font-heading a
+         * dozen times, watch the tool report success, and never see the
+         * typeface change — the "font applied but not reflected" report.
+         *
+         * font-sans and font-mono are Tailwind built-ins and already read
+         * :root, which is why only headings were broken. The fallback chain
+         * keeps themes that never set a heading font rendering the body face
+         * instead of nothing. */
+        --font-heading: var(--font-heading, var(--font-sans, ui-sans-serif, system-ui, sans-serif));
+      }
+
+      /* Every filled surface carries its own text colour.
+       *
+       * Without this, <div class="bg-accent"> inherits --foreground from
+       * <html> — a colour chosen to contrast the PAGE, not the accent fill. On
+       * a dark theme with a bright accent that renders near-white text on
+       * near-white (or near-black on near-black): the invisible text users
+       * report. Pairing each fill with its own foreground makes the readable
+       * result the default instead of something the model has to remember.
+       *
+       * These sit in @layer base deliberately. Any explicit text-* utility is
+       * in @layer utilities and therefore still wins, so an intentional colour
+       * choice is never overridden. The neutral surfaces (background, muted)
+       * are left out: --foreground is already guaranteed readable on those, and
+       * forcing --muted-foreground would wash out headings in muted panels.
+       */
+      @layer base {
+        .bg-card { color: var(--card-foreground); }
+        .bg-popover { color: var(--popover-foreground, var(--card-foreground)); }
+        .bg-primary { color: var(--primary-foreground); }
+        .bg-secondary { color: var(--secondary-foreground); }
+        .bg-accent { color: var(--accent-foreground, var(--foreground)); }
+        .bg-tertiary { color: var(--tertiary-foreground, var(--primary-foreground)); }
+        .bg-destructive { color: var(--destructive-foreground, var(--primary-foreground)); }
+      }
+      :root {
+        --background: #FFFFFF;
+        --foreground: #173B2A;
+        --primary: #146B43;
+        --primary-foreground: #FFFFFF;
+        --secondary: #EDF8F0;
+        --secondary-foreground: #173B2A;
+        --tertiary: #78B991;
+        --muted: #F6FBF7;
+        --muted-foreground: #61796A;
+        --accent: #DDF3E4;
+        --accent-foreground: #173B2A;
+        --card: #FFFFFF;
+        --card-foreground: #173B2A;
+        --destructive: #4D8C65;
+        --border: #CBE5D3;
+        --input: #CBE5D3;
+        --ring: #146B43;
+        --radius: 1rem;
+        --font-sans: Inter,sans-serif;
+        --font-heading: Manrope,Inter,sans-serif;
+        --font-mono: JetBrains Mono, monospace;
+        --shadow-offset-x: 0;
+        --shadow-offset-y: 10;
+        --shadow-blur: 30;
+        --shadow-spread: -8;
+        --shadow-color: rgba(20, 107, 67, 0.12);
+        --tertiary-foreground: #173B2A;
+        --destructive-foreground: #171616;
+        --primary-text: #146B43;
+        --secondary-text: #6F7972;
+        --tertiary-text: #3D7B55;
+        --accent-text: #5D806B;
+        --destructive-text: #3D7B55;
+        --contrast-exempt: --accent,--background,--destructive,--primary,--primary-foreground,--tertiary,--tertiary-foreground;
+        }
+    </style>
+    <style>
+      .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
+      .shadow-theme {
+        box-shadow:
+          calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
+          calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
+          var(--shadow-color, rgba(15, 23, 42, 0.12));
+      }
+
+      /* Brand colours used as TEXT resolve to a legibility-adjusted variant.
+       *
+       * --primary and friends are tuned to look right as FILLS; painted as text
+       * on the page they are routinely too light — a #16A34A "+8.4%" on a white
+       * card measures 3.3:1. The --*-text tokens are the same hue and chroma
+       * with lightness nudged just far enough to clear AA on the page and card
+       * surfaces, so fills keep the exact brand colour while text becomes
+       * readable.
+       *
+       * This block is intentionally UNLAYERED: unlayered declarations outrank
+       * every cascade layer, so these beat Tailwind's own text-* utilities. The
+       * var() fallbacks leave documents that predate the derived tokens
+       * rendering exactly as before.
+       */
+      .text-primary { color: var(--primary-text, var(--primary)); }
+      .text-secondary { color: var(--secondary-text, var(--secondary)); }
+      .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
+      .text-accent { color: var(--accent-text, var(--accent)); }
+      .text-destructive { color: var(--destructive-text, var(--destructive)); }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-background flex flex-col relative overflow-hidden font-sans text-foreground">
+  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <img src="https://uxmagic.blob.core.windows.net/public/agent-images/farmacia-hero-1786511090008-at08tewg18q.png" alt="Farmacéutica atendiendo a una vecina en una farmacia moderna" class="h-full w-full object-cover opacity-35 object-[97%_50%]">
+    <div class="absolute inset-0 bg-background opacity-80"></div>
+    <div class="absolute -top-24 -right-16 h-80 w-80 rounded-full bg-primary opacity-40 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-72 w-72 rounded-full bg-tertiary opacity-20 blur-3xl"></div>
+  </div>
+  <header class="relative z-10 px-5 pt-5 md:px-10 lg:px-16">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between rounded-xl border border-border bg-card bg-opacity-80 px-4 py-3 shadow-xl backdrop-blur-xl md:px-6" aria-label="Navegación principal">
+      <a href="#inicio" class="flex items-center gap-3" aria-label="Farmacia Aeropuerto, inicio">
+        <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-tertiary text-tertiary-foreground shadow-md"><iconify-icon icon="lucide:cross" class="text-2xl"></iconify-icon></span>
+        <span><strong class="block font-heading text-base tracking-tight">Farmacia Aeropuerto</strong><span class="block text-xs text-muted-foreground">Cerca cuando más importa</span></span>
+      </a>
+      <div class="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
+        <a href="#inicios" class="transition hover:text-foreground">Nuestros inicios</a>
+        <a href="#compromiso" class="transition hover:text-foreground">Compromiso</a>
+        <a href="#contacto" class="transition hover:text-foreground">Contacto</a>
+      </div>
+      <a href="https://wa.me/0000000000" class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground shadow-md transition hover:bg-tertiary hover:text-tertiary-foreground" aria-label="Escribir por WhatsApp"><iconify-icon icon="lucide:message-circle" class="text-lg"></iconify-icon><span class="hidden sm:inline">WhatsApp</span></a>
+    </nav>
+  </header>
+  <main class="relative z-10 flex flex-1 flex-col">
+    <section id="inicio" class="mx-auto flex w-full max-w-6xl flex-1 items-center px-5 py-20 md:px-10 lg:min-h-[620px] lg:px-16" aria-labelledby="hero-title">
+      <div class="max-w-3xl rounded-xl border border-border bg-card bg-opacity-75 p-7 shadow-2xl backdrop-blur-xl md:p-10">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-2 text-xs font-semibold text-secondary-foreground"><span class="h-2 w-2 rounded-full bg-tertiary"></span> Atención local, humana y confiable</div>
+        <h1 id="hero-title" class="font-heading text-4xl font-bold leading-tight tracking-tight md:text-6xl">Tu salud, nuestra <span class="text-tertiary">prioridad constante.</span></h1>
+        <p class="mt-6 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">En Farmacia Aeropuerto te acompañamos con medicamentos, orientación farmacéutica y una atención cercana para que tu bienestar no tenga escalas.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#contacto" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-tertiary px-6 py-3 font-semibold text-tertiary-foreground shadow-lg transition hover:-translate-y-1 hover:shadow-xl"><iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon> Hablar con la farmacia</a>
+          <a href="#compromiso" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-secondary bg-opacity-80 px-6 py-3 font-semibold text-secondary-foreground transition hover:bg-primary hover:text-primary-foreground"><iconify-icon icon="lucide:arrow-down" class="text-lg"></iconify-icon> Conoce nuestro compromiso</a>
+        </div>
+        <div class="mt-10 grid grid-cols-3 gap-3 border-t border-border pt-6 text-center">
+          <div><p class="font-heading text-xl font-bold text-tertiary">+10</p><p class="mt-1 text-xs text-muted-foreground">años cerca</p></div>
+          <div><p class="font-heading text-xl font-bold text-tertiary">7 días</p><p class="mt-1 text-xs text-muted-foreground">a tu servicio</p></div>
+          <div><p class="font-heading text-xl font-bold text-tertiary">1:1</p><p class="mt-1 text-xs text-muted-foreground">atención humana</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="inicios" class="mx-auto w-full max-w-6xl px-5 pb-10 md:px-10 lg:px-16" aria-labelledby="inicios-title">
+      <article class="grid overflow-hidden rounded-xl border border-border bg-card bg-opacity-85 shadow-2xl backdrop-blur-xl md:grid-cols-5">
+        <div class="flex min-h-56 flex-col justify-between bg-primary p-7 text-primary-foreground md:col-span-2 md:p-9">
+          <div><span class="flex h-12 w-12 items-center justify-center rounded-lg bg-tertiary text-tertiary-foreground"><iconify-icon icon="lucide:heart-pulse" class="text-2xl"></iconify-icon></span><p class="mt-8 text-sm font-semibold opacity-90">Desde nuestra comunidad</p></div>
+          <p class="font-heading text-3xl font-bold">Una farmacia creada para estar cerca.</p>
+        </div>
+        <div class="p-7 md:col-span-3 md:p-9">
+          <p class="text-sm font-semibold text-tertiary">NUESTROS INICIOS</p>
+          <h2 id="inicios-title" class="mt-3 font-heading text-2xl font-bold">Atención rápida, humana y accesible junto al aeropuerto.</h2>
+          <p class="mt-5 max-w-xl leading-7 text-muted-foreground">Farmacia Aeropuerto nació para responder a una necesidad cotidiana de los vecinos de la zona: encontrar orientación clara y medicamentos confiables sin recorridos innecesarios. Desde entonces, cada consulta se atiende con respeto, rapidez y empatía.</p>
+          <div class="mt-7 inline-flex items-center gap-3 rounded-lg border border-border bg-secondary px-4 py-3"><iconify-icon icon="lucide:calendar" class="text-xl text-tertiary"></iconify-icon><span><strong class="block text-sm">Trayectoria que acompaña</strong><span class="text-xs text-muted-foreground">Cuidado continuo para cada etapa de tu familia.</span></span></div>
+        </div>
+      </article>
+    </section>
+    <section id="compromiso" class="mx-auto w-full max-w-6xl px-5 py-10 md:px-10 lg:px-16" aria-labelledby="compromiso-title">
+      <div class="mb-7 max-w-2xl"><p class="text-sm font-semibold text-tertiary">NUESTRO COMPROMISO</p><h2 id="compromiso-title" class="mt-3 font-heading text-3xl font-bold">Lo esencial para cuidarte, resuelto con cercanía.</h2><p class="mt-3 leading-7 text-muted-foreground">Tres pilares para que te sientas acompañado antes, durante y después de cada consulta.</p></div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="rounded-xl border border-border bg-card bg-opacity-85 p-6 shadow-xl backdrop-blur-xl transition hover:-translate-y-1"><span class="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-tertiary"><iconify-icon icon="lucide:package-check" class="text-2xl"></iconify-icon></span><h3 class="mt-6 font-heading text-lg font-semibold">Disponibilidad y variedad</h3><p class="mt-3 text-sm leading-6 text-muted-foreground">Medicamentos y productos de cuidado diario seleccionados para las necesidades reales de tu hogar.</p></article>
+        <article class="rounded-xl border border-border bg-card bg-opacity-85 p-6 shadow-xl backdrop-blur-xl transition hover:-translate-y-1"><span class="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-tertiary"><iconify-icon icon="lucide:stethoscope" class="text-2xl"></iconify-icon></span><h3 class="mt-6 font-heading text-lg font-semibold">Orientación empática</h3><p class="mt-3 text-sm leading-6 text-muted-foreground">Escuchamos tu consulta y te ayudamos a entender tus opciones con atención profesional y clara.</p></article>
+        <article class="rounded-xl border border-border bg-card bg-opacity-85 p-6 shadow-xl backdrop-blur-xl transition hover:-translate-y-1"><span class="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-tertiary"><iconify-icon icon="lucide:zap" class="text-2xl"></iconify-icon></span><h3 class="mt-6 font-heading text-lg font-semibold">Servicios ágiles</h3><p class="mt-3 text-sm leading-6 text-muted-foreground">Coordinamos pedidos, consultas y entregas con la rapidez que necesitas en tu día a día.</p></article>
+      </div>
+    </section>
+    <section id="contacto" class="mx-auto w-full max-w-6xl px-5 pb-14 pt-10 md:px-10 lg:px-16" aria-labelledby="contacto-title">
+      <div class="grid overflow-hidden rounded-xl border border-border bg-card bg-opacity-90 shadow-2xl backdrop-blur-xl lg:grid-cols-5">
+        <div class="p-7 lg:col-span-3 lg:p-10"><p class="text-sm font-semibold text-tertiary">CONTACTO Y UBICACIÓN</p><h2 id="contacto-title" class="mt-3 font-heading text-3xl font-bold">Estamos a un mensaje de distancia.</h2><p class="mt-4 max-w-xl leading-7 text-muted-foreground">Escríbenos para consultar disponibilidad, coordinar tu pedido o resolver dudas sobre nuestros servicios.</p><div class="mt-8 grid gap-4 sm:grid-cols-2"><a href="https://wa.me/0000000000" class="flex min-h-24 items-center gap-4 rounded-lg border border-border bg-secondary p-4 transition hover:bg-tertiary hover:text-tertiary-foreground"><iconify-icon icon="lucide:message-circle" class="text-2xl text-tertiary"></iconify-icon><span><strong class="block">WhatsApp directo</strong><span class="text-sm text-muted-foreground">Escríbenos cuando lo necesites</span></span></a><a href="tel:+0000000000" class="flex min-h-24 items-center gap-4 rounded-lg border border-border bg-secondary p-4 transition hover:bg-primary hover:text-primary-foreground"><iconify-icon icon="lucide:phone" class="text-2xl text-tertiary"></iconify-icon><span><strong class="block">Llamada rápida</strong><span class="text-sm text-muted-foreground">Atención personalizada</span></span></a></div></div>
+        <aside class="bg-primary p-7 text-primary-foreground lg:col-span-2 lg:p-10"><iconify-icon icon="lucide:map-pin" class="text-3xl text-tertiary"></iconify-icon><h3 class="mt-5 font-heading text-xl font-bold">Tu farmacia de confianza</h3><p class="mt-3 text-sm leading-6 opacity-90">Zona del Aeropuerto<br>Tu comunidad, siempre cerca.</p><div class="mt-7 border-t border-border pt-6"><p class="text-xs font-semibold opacity-80">HORARIO DE ATENCIÓN</p><p class="mt-2 font-semibold">Lun–Sáb · 8:00–21:00</p><p class="mt-1 text-sm opacity-90">Domingos · 9:00–14:00</p></div></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="relative z-10 border-t border-border bg-background bg-opacity-85 px-5 py-7 backdrop-blur-xl md:px-10 lg:px-16"><div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 text-sm text-muted-foreground sm:flex-row"><p>© 2026 Farmacia Aeropuerto. Salud que acompaña.</p><p class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-tertiary"></span> Atención cercana todos los días</p></div></footer>
+</div>
+</body></html>
